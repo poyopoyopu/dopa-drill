@@ -15,7 +15,7 @@ export const BOOKS = {
   },
   bus: {
     title: '運行管理者試験問題と解説 旅客編 令和9年3月CBT試験受験版(公論出版)',
-    url: 'https://hb.afl.rakuten.co.jp/ichiba/58b5583c.cfb6b9a5.58b5583d.74fb07b4/_RTLink157077?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18853018%2F&link_type=hybrid_url&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9',
+    url: 'https://hb.afl.rakuten.co.jp/ichiba/58b5583c.cfb6b9a5.58b5583d.74fb07b4/_RTLink157077?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Frb%2F18853018%2F&link_type=hybrid_url&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9',
     amazon: amazonSearch('9784862753946'),
     kinokuniya: 'https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3785895&pid=892734529',
     honto: 'https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3785895&pid=892734530',
