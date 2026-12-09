@@ -1229,7 +1229,7 @@
 - `drafts/bank_draft_vehicle.js`：`vh_check_draft` 問5の再検品1問、`vh_standard_draft` 問1〜10の10問
 - `drafts/bank_draft_cargo.js`：`cg_basic_draft` 問1〜10、`cg_permit_draft` 問1〜9の計19問
 
-判定（訂正後）：**確認済み24／要修正6／未確認0**。
+判定（最終訂正後）：**確認済み26／要修正4／未確認0**。
 
 #### 要修正への再検品（1問）
 
