@@ -2,3 +2,8 @@
 /*
   Cache-Control: public, max-age=0, must-revalidate, no-transform
   X-Content-Type-Options: nosniff
+
+# LICENSE.txt はライセンス表記として配信するが、検索インデックスには載せない
+# （2026-12-12 Search Console月次確認で登録済み151件に混入していたため）
+/LICENSE.txt
+  X-Robots-Tag: noindex
