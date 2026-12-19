@@ -37,6 +37,10 @@ test('every kyokasho chapter has its audio and it matches the current text (run 
     const { segs, html } = chapterPage(skill.id);
     const meta = readMeta(skill.id);
     assert.ok(meta, `${skill.id}: 音声がありません`);
+    // MP3 が空でなく、頭が MP3 のフレーム(0xFFFx)になっている
+    assert.ok(meta.bytes > 1000, `${skill.id}: MP3 が空か小さすぎます(${meta.bytes}バイト)`);
+    const head = readFileSync(new URL(`../app/kyokasho/audio/${skill.id}.mp3`, import.meta.url)).subarray(0, 2);
+    assert.ok(head[0] === 0xff && (head[1] & 0xe0) === 0xe0, `${skill.id}: MP3 の形になっていません`);
     assert.equal(meta.hash, audioHash(segs), `${skill.id}: 文章が変わったので音声の作り直しが要ります`);
     assert.equal(meta.starts.length, segs.length, skill.id);
     assert.ok(meta.starts.every((t, i) => i === 0 || t >= meta.starts[i - 1]), `${skill.id}: 開始時刻の並びがおかしい`);
@@ -54,4 +58,21 @@ test('the kyokasho player script exists and every page that has audio loads it',
     const html = readFileSync(new URL(`../app/kyokasho/${skill.id}.html`, import.meta.url), 'utf8');
     assert.equal(html.includes('id="yomi-bar"'), html.includes('<script src="yomiage.js" defer></script>'), skill.id);
   }
+});
+
+test('synthChapter skips only sentences without Japanese, and stops on any other failure', async () => {
+  const { synthChapter } = await import('../tools/yomiage/tts.mjs');
+  const segs = [{ text: 'あ。', gap: 0.1 }, { text: '123。', gap: 0.1 }];
+  const ok = { sampleRate: 1000, speak: (t) => { if (t === '123。') throw new Error('chibi-tts reads Japanese sentences only.'); return { audio: new Float32Array(10) }; } };
+  const out = synthChapter(ok, segs);
+  assert.deepEqual(out.skipped, ['123。']);
+  assert.equal(out.starts.length, 2);
+  const broken = { sampleRate: 1000, speak: () => { throw new Error('no voice yamato'); } };
+  assert.throws(() => synthChapter(broken, segs), /声にできませんでした/);
+  // 日本語を含む文で「日本語の文がない」エラーが出たら、飛ばさずに止める
+  const odd = { sampleRate: 1000, speak: () => { throw new Error('chibi-tts reads Japanese sentences only.'); } };
+  for (const text of ['あ。', 'カタカナ。', '漢字。', '3年。']) {
+    assert.throws(() => synthChapter(odd, [{ text, gap: 0.1 }]), /声にできませんでした/, text);
+  }
+  assert.deepEqual(synthChapter(odd, [{ text: '123。', gap: 0.1 }, { text: '→ ※', gap: 0.1 }]).skipped, ['123。', '→ ※']);
 });
