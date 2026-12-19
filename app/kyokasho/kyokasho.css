@@ -181,3 +181,22 @@ footer { text-align:center; color:var(--muted); font-size:13px; }
 .book a.buy { display:inline-block; padding:8px 14px; border:2px solid var(--ink); border-radius:999px; background:#fff; color:var(--ink); font-weight:900; font-size:13.5px; text-decoration:none; box-shadow:0 3px 0 var(--ink); }
 .book a.buy:active { transform:translateY(2px); box-shadow:0 1px 0 var(--ink); }
 .book .note { margin:8px 0 0; font-size:11px; color:var(--muted); line-height:1.5; }
+
+/* 音声で聞く(app/kyokasho/yomiage.js) */
+.listen { display:flex; gap:10px; align-items:center; padding:10px 14px; border:3px solid var(--ink); border-radius:16px; background:#fff7d6; color:var(--ink); text-decoration:none; box-shadow:0 4px 0 var(--ink); line-height:1.5; }
+.listen .ico { flex:none; font-size:26px; line-height:1; }
+.listen b { display:block; font-size:16px; }
+.listen small { display:block; color:var(--muted); font-size:13px; }
+.toc-list .ear { white-space:nowrap; color:var(--sign); font-weight:700; }
+body:has(#yomi-bar) .wrap { padding-bottom:calc(120px + env(safe-area-inset-bottom,0px)); }
+#yomi-bar { position:fixed; left:0; right:0; bottom:0; z-index:50; background:var(--card); border-top:3px solid var(--ink); box-shadow:0 -4px 16px rgba(0,0,0,.08);
+  padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left)); font-size:15px; line-height:1.4; }
+#yomi-bar .yomi-prog { position:absolute; left:0; right:0; top:0; height:4px; background:var(--soft); }
+#yomi-bar .yomi-prog i { display:block; height:100%; width:0; background:var(--sign); }
+#yomi-bar .yomi-row { max-width:760px; margin:0 auto; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+#yomi-bar button, #yomi-bar select { font:inherit; font-weight:700; min-height:44px; border:2px solid var(--ink); border-radius:12px; background:var(--card); color:var(--ink); padding:0 12px; }
+#yomi-bar .yomi-main { flex:1 1 150px; background:var(--sign); border-color:var(--sign); color:#fff; }
+#yomi-bar .yomi-time { flex:1 1 100%; text-align:center; font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; order:9; }
+@media (min-width:560px) { #yomi-bar .yomi-time { flex:0 0 auto; order:0; } }
+.yomi-now { outline:3px solid #f2b705; outline-offset:3px; border-radius:6px; background-color:rgba(242,183,5,.14); }
+.plate.yomi-now { background-color:var(--sign); }

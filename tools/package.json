@@ -1,0 +1,8 @@
+{
+  "name": "unkou-drill-tools",
+  "private": true,
+  "description": "教科書の音声を作るときだけ使う(npm --prefix tools install)。サイト本体はビルド不要で、依存ライブラリなし",
+  "devDependencies": {
+    "chibi-runtime": "0.1.0"
+  }
+}

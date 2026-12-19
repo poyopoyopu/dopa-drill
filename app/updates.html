@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="/apple-touch-icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2552c9">
+  <title>更新履歴｜運行管理ドリル</title>
+  <meta name="description" content="運行管理ドリル(運行管理者試験の無料学習サイト)の更新履歴。新しい機能や、教科書・問題の追加をお知らせします。">
+  <link rel="canonical" href="https://unkou.shikaku-drill.net/updates">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="運行管理ドリル">
+  <meta property="og:title" content="更新履歴｜運行管理ドリル">
+  <meta property="og:description" content="運行管理ドリルの更新履歴。新しい機能や、教科書・問題の追加をお知らせします。">
+  <meta property="og:url" content="https://unkou.shikaku-drill.net/updates">
+  <meta property="og:image" content="https://unkou.shikaku-drill.net/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: "Dela Gothic One"; src: url(fonts/dela-gothic-one.woff2) format("woff2"); font-display: swap; }
+    @font-face { font-family: "Zen Maru Gothic"; src: url(fonts/zen-maru-gothic-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "Zen Maru Gothic"; src: url(fonts/zen-maru-gothic-black.woff2) format("woff2"); font-weight: 900; font-display: swap; }
+    :root { --ink: #1b1d4d; --paper: #fff8ec; --card: #fff; --sign: #2552c9; --pink: #e8558f; --muted: #5b5f8f; --line: #d9daf0;
+      --round: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+      --chunky: "Dela Gothic One", "Zen Maru Gothic", "Hiragino Sans", sans-serif; color-scheme: light; }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--round); font-weight: 400; font-size: 16px; line-height: 1.8;
+      background-image: linear-gradient(rgba(59,107,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(59,107,255,.07) 1px, transparent 1px); background-size: 28px 28px; }
+    .wrap { max-width: 720px; margin: 0 auto; padding-block: calc(24px + env(safe-area-inset-top, 0px)) calc(48px + env(safe-area-inset-bottom, 0px));
+      padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 18px; }
+    .back { justify-self: start; color: var(--ink); font-weight: 900; text-decoration: none; padding: 6px 14px; border: 3px solid var(--ink); border-radius: 14px; background: var(--card); box-shadow: 0 4px 0 var(--ink); }
+    .plate { justify-self: start; background: var(--sign); color: #fff; border: 4px solid var(--ink); border-radius: 12px; box-shadow: 0 6px 0 var(--ink); padding: 4px; }
+    .plate h1 { margin: 0; padding: 8px 18px 10px; border: 3px solid #fff; border-radius: 8px; font-family: var(--chunky); font-weight: 400; font-size: clamp(24px, 7vw, 36px); line-height: 1.25; text-wrap: balance; }
+    section { background: var(--card); border: 3px solid var(--ink); border-radius: 18px; padding: 18px 20px; box-shadow: 0 5px 0 var(--ink); }
+    h2 { margin: 0 0 8px; font-family: var(--chunky); font-weight: 400; font-size: 22px; line-height: 1.35; }
+    h3 { margin: 14px 0 4px; font-size: 17px; font-weight: 900; }
+    p { margin: 6px 0 0; }
+    ul { margin: 6px 0 0; padding-left: 1.3em; }
+    li + li { margin-top: 4px; }
+    .note { color: var(--muted); font-size: 14px; }
+    .pr { display: inline-block; padding: 0 8px; border-radius: 6px; background: var(--muted); color: #fff; font-size: 12px; line-height: 1.7; margin-right: 6px; vertical-align: 2px; }
+    a { color: var(--sign); }
+    a:focus-visible { outline: 3px solid #1d3557; outline-offset: 2px; }
+    .cta { display: inline-flex; margin-top: 12px; padding: 10px 20px; border-radius: 16px; background: var(--pink); color: #fff; text-decoration: none; font-weight: 900; border: 3px solid var(--ink); box-shadow: 0 5px 0 var(--ink); }
+    footer { text-align: center; color: var(--muted); font-size: 13px; }
+    .log { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+    .log li + li { margin-top: 0; padding-top: 14px; border-top: 2px dashed var(--line); }
+    .log time { display: block; color: var(--muted); font-size: 14px; font-weight: 700; }
+    .log b { display: block; font-size: 17px; }
+    .new { display: inline-block; padding: 0 8px; border-radius: 6px; background: var(--pink); color: #fff; font-size: 12px; line-height: 1.7; margin-left: 6px; vertical-align: 2px; }
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MX8CVM9VX3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-MX8CVM9VX3');
+  </script>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="./">← ドリルにもどる</a>
+    <div class="plate"><h1>更新履歴</h1></div>
+
+    <section aria-labelledby="s-log">
+      <h2 id="s-log">お知らせ</h2>
+      <!-- 新しい項目は、いちばん上に足す -->
+      <ul class="log">
+        <li>
+          <time datetime="2026-12-20">2026年12月20日</time>
+          <b>教科書48章が音声で聞けるようになりました<span class="new">NEW</span></b>
+          <p>各章のページを開くと、下に「この章を聞く」ボタンが出ます。読んでいる所が光るので、目で追いながらでも聞けます。速さは0.8〜1.5倍、止めた所から続きを聞けます。iPhoneでは画面を消しても流れ続け、ロック画面から一時停止や10秒戻しができます。運転前や通勤中に、耳で復習できます。</p>
+          <p><a href="kyokasho/">教科書のもくじへ</a></p>
+        </li>
+      </ul>
+    </section>
+
+    <footer>© 運行管理ドリル　<a href="about">このサイトについて</a></footer>
+  </main>
+</body>
+</html>
