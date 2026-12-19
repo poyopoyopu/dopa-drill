@@ -17,8 +17,11 @@ export const MODEL = 'chibi-tts'; // int4(chibi-runtime の既定)
 export const RUNTIME_VERSION = '0.1.0';
 export const MP3 = { rate: 24000, bitrate: '32k' };
 
-// chibi-tts が「日本語の文がない」ときに出すエラー。この文だけは飛ばしてよい(記号だけの文など)
+// chibi-tts が「日本語の文がない」ときに出すエラー。
+// 飛ばしてよいのは、文に日本語の文字(ひらがな・カタカナ・漢字)が本当に無く、かつこのエラーが出たときだけ。
 const NOT_JAPANESE = /reads Japanese sentences only/;
+const HAS_JAPANESE = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u;
+export const skippable = (text, error) => !HAS_JAPANESE.test(text) && NOT_JAPANESE.test(String(error?.message ?? error));
 
 export const AUDIO_DIR = new URL('../../app/kyokasho/audio/', import.meta.url);
 
@@ -67,8 +70,8 @@ export function synthChapter(speaker, segs, { onProgress } = {}) {
       chunks.push(audio);
       total += audio.length;
     } catch (e) {
-      // 日本語の文字がない文だけ飛ばす。それ以外の失敗(声の名前の間違い・合成エラーなど)は、音声が欠けるのでビルドを止める
-      if (!NOT_JAPANESE.test(String(e?.message))) throw new Error(`「${seg.text}」を声にできませんでした: ${e?.message ?? e}`);
+      // 日本語の文字がない文だけ飛ばす。それ以外の失敗(日本語の文で同じエラーが出た・声の名前の間違い・合成エラーなど)は、音声が欠けるのでビルドを止める
+      if (!skippable(seg.text, e)) throw new Error(`「${seg.text}」を声にできませんでした: ${e?.message ?? e}`);
       skipped.push(seg.text);
     }
     const gap = new Float32Array(Math.round(seg.gap * rate));

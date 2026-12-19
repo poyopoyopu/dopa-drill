@@ -69,4 +69,10 @@ test('synthChapter skips only sentences without Japanese, and stops on any other
   assert.equal(out.starts.length, 2);
   const broken = { sampleRate: 1000, speak: () => { throw new Error('no voice yamato'); } };
   assert.throws(() => synthChapter(broken, segs), /声にできませんでした/);
+  // 日本語を含む文で「日本語の文がない」エラーが出たら、飛ばさずに止める
+  const odd = { sampleRate: 1000, speak: () => { throw new Error('chibi-tts reads Japanese sentences only.'); } };
+  for (const text of ['あ。', 'カタカナ。', '漢字。', '3年。']) {
+    assert.throws(() => synthChapter(odd, [{ text, gap: 0.1 }]), /声にできませんでした/, text);
+  }
+  assert.deepEqual(synthChapter(odd, [{ text: '123。', gap: 0.1 }, { text: '→ ※', gap: 0.1 }]).skipped, ['123。', '→ ※']);
 });
