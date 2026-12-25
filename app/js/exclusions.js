@@ -21,10 +21,11 @@ const BANK_POOLS = {
 // 2026-11-08 初回: 検品で未確定・条件付きのまま残った17問。
 // 2026-12-20: 検品済みドラフト240問の本番取り込みに伴い通し番号を更新
 // (除外対象の問題自体は不変。更新前後で同一問題を指すことを機械照合済み)。
+// 2026-12-25: 労働ドラフト39問の本番取り込みに伴い通し番号を更新(同上、機械照合済み)。
 const EXCLUDED_BY_BANK = {
   cargo: [69, 70],
   bus: [102, 157],
-  labor: [43, 129, 131, 135, 137],
+  labor: [63, 168, 170, 174, 176],
   practice: [127],
   vehicle: [58, 61, 63, 64, 82],
   traffic: [35, 174],
@@ -52,3 +53,4 @@ export const isExcluded = (pool, idx) => !!(EXCLUDED[pool] && EXCLUDED[pool].has
 
 // 除外分を差し引いた、そのプールの出題対象の数。
 export const availableCount = (pool) => (POOLS[pool] || []).length - (EXCLUDED[pool] ? EXCLUDED[pool].size : 0);
+
