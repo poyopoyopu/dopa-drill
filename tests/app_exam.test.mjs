@@ -126,7 +126,7 @@ test('recommended books: only Rakuten/Amazon affiliate links, one slot per exam 
   for (const kind of Object.keys(EXAM)) assert.ok(kind in BOOKS, kind);
   for (const b of Object.values(BOOKS)) if (b) {
     assert.match(b.url, /^https:\/\/hb\.afl\.rakuten\.co\.jp\//);
-    if (b.amazon) assert.match(b.amazon, /^https:\/\/www\.amazon\.co\.jp\/.*[?&]tag=unkokanri-22$/);
+    if (b.amazon) assert.match(b.amazon, /^https:\/\/www\.amazon\.co\.jp\/.*[?&]tag=shikakudril0b-22$/);
     assert.ok(b.title);
   }
 });
@@ -152,3 +152,4 @@ test('kyokasho chapters show only the PR books that fit the chapter, with Amazon
   assert.ok(!renderBooks('ps-duty').includes('貨物編'));
   assert.ok(renderBooks('pr-calc').includes('貨物編') && renderBooks('pr-calc').includes('旅客編'));
 });
+
