@@ -2,7 +2,7 @@
 // 画像は読み込まない(タップするまで外部への通信はしない)。
 // 新しい版が出たら url(楽天)・amazon・title を差し替える。null の種類には何も出さない。
 // 楽天の url は計測ID「shikaku」(_RTLink157077)付きのものを使う(2026-11-16に差し替え)。
-export const AMAZON_TAG = 'unkokanri-22';
+export const AMAZON_TAG = 'shikakudril0b-22';
 const amazonSearch = (isbn) => `https://www.amazon.co.jp/s?k=${isbn}&tag=${AMAZON_TAG}`;
 export const BOOKS = {
   cargo: {
@@ -31,3 +31,4 @@ export function booksFor(skillId) {
   if (g === 'ps' || skillId === 'lb-bus' || skillId === 'lb-taxi') return ['bus'];
   return ['cargo', 'bus'];
 }
+
